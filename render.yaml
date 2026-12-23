@@ -1,0 +1,41 @@
+services:
+  - type: web
+    name: earnpro-india
+    runtime: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: DB_FILE
+        value: /var/data/earnpro.sqlite
+      - key: PROMO_CASHBACK_ENABLED
+        value: "false"
+      - key: PROMO_CASHBACK_RATE
+        value: "0.07"
+      - key: PROMO_CASHBACK_MAX
+        value: "1000"
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: SMTP_FROM
+        sync: false
+    disk:
+      name: earnpro-data
+      mountPath: /var/data
+      sizeGB: 1
